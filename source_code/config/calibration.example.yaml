@@ -1,0 +1,98 @@
+# ==========================================================================
+# EXAMPLE calibration file (US-market defaults).
+# Copy to calibration.yaml, or regenerate from real data:
+#   python scripts/calibrate_from_real_data.py --kaggle ... --aws ...
+# The generator auto-loads config/calibration.yaml; if absent it uses the
+# same built-in defaults shown here.
+# ==========================================================================
+_sources:
+  kaggle: https://www.kaggle.com/datasets/sujalsuthar/amazon-delivery-dataset
+  aws: https://registry.opendata.aws/amazon-last-mile-challenges/
+  note: Distributions derived from real data; all generated records are synthetic.
+traffic_distribution:
+  Jam: 0.32
+  High: 0.28
+  Medium: 0.25
+  Low: 0.15
+weather_distribution:
+  Sunny: 0.45
+  Cloudy: 0.25
+  Rainy: 0.18
+  Fog: 0.07
+  Windy: 0.05
+area_distribution:
+  Metropolitan: 0.55
+  Urban: 0.25
+  Semi-Urban: 0.12
+  Rural: 0.08
+vehicle_distribution:
+  van: 0.55
+  motorcycle: 0.2
+  bicycle: 0.15
+  scooter: 0.1
+category_distribution:
+  Electronics: 0.22
+  Clothing: 0.18
+  Grocery: 0.15
+  Books: 0.12
+  Sports: 0.1
+  Home: 0.23
+delivery_time:
+  mean: 45.0
+  std: 18.0
+  min: 8.0
+  max: 180.0
+distance:
+  mean: 12.0
+  std: 6.0
+agent:
+  rating_mean: 4.2
+  rating_std: 0.5
+  age_mean: 32.0
+metro_distribution:
+  New York: 0.18
+  Los Angeles: 0.14
+  Chicago: 0.12
+  Seattle: 0.1
+  Boston: 0.09
+  Other: 0.37
+metro_bounds:
+  New York:
+    lat_min: 40.5
+    lat_max: 40.92
+    lng_min: -74.26
+    lng_max: -73.7
+  Los Angeles:
+    lat_min: 33.7
+    lat_max: 34.32
+    lng_min: -118.67
+    lng_max: -118.15
+  Chicago:
+    lat_min: 41.64
+    lat_max: 42.02
+    lng_min: -87.94
+    lng_max: -87.52
+  Seattle:
+    lat_min: 47.49
+    lat_max: 47.73
+    lng_min: -122.46
+    lng_max: -122.24
+  Boston:
+    lat_min: 42.23
+    lat_max: 42.4
+    lng_min: -71.19
+    lng_max: -70.99
+  Other:
+    lat_min: 33.0
+    lat_max: 47.0
+    lng_min: -122.0
+    lng_max: -71.0
+stops_per_route:
+  mean: 25.0
+  std: 8.0
+peak_windows:
+- 07:00-09:00
+- 16:00-19:00
+service_time_minutes:
+  mean: 2.5
+  std: 1.2
